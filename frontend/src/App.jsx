@@ -64,7 +64,19 @@ function App() {
       if (!response.ok) {
         throw new Error("登録失敗");
       }
-
+      setForm({
+        companyName: form.companyName,
+        category: "",
+        subCategory: "",
+        checkItem: "",
+        documents: "",
+        status: "未着手",
+        judgment: "未判定",
+        riskLevel: "中",
+        findings: "",
+        actionPlan: "",
+        estimatedLiability: "",
+      });
       await loadItems();
     } catch {
       setError("調査項目を登録できませんでした。");
@@ -97,7 +109,33 @@ function App() {
         <h1>MINAMO 労務DD</h1>
         <p>労務デューデリジェンス管理システム</p>
       </header>
+      <section className="dashboard">
+        <div className="summary-card">
+          <span>総調査項目</span>
+          <strong>{items.length}件</strong>
+        </div>
 
+        <div className="summary-card pending">
+          <span>未着手</span>
+          <strong>
+            {items.filter((item) => item.status === "未着手").length}件
+          </strong>
+        </div>
+
+        <div className="summary-card progress">
+          <span>調査中</span>
+          <strong>
+            {items.filter((item) => item.status === "調査中").length}件
+          </strong>
+        </div>
+
+        <div className="summary-card completed">
+          <span>調査済</span>
+          <strong>
+            {items.filter((item) => item.status === "調査済").length}件
+          </strong>
+        </div>
+      </section>
       <section className="registration">
         <h2>新規調査項目の登録</h2>
 
@@ -244,6 +282,29 @@ function App() {
             <p>
               {item.category} / {item.subCategory}
             </p>
+            <div className="item-status">
+              <span>調査状況：{item.status}</span>
+              <span>判定：{item.judgment}</span>
+              <span>重要度：{item.riskLevel}</span>
+            </div>
+
+            <dl className="item-details">
+              <dt>確認資料</dt>
+              <dd>{item.documents || "未入力"}</dd>
+
+              <dt>調査結果</dt>
+              <dd>{item.findings || "未入力"}</dd>
+
+              <dt>対応方針</dt>
+              <dd>{item.actionPlan || "未入力"}</dd>
+
+              <dt>潜在債務額</dt>
+              <dd>
+                {item.estimatedLiability == null
+                  ? "未算定"
+                  : item.estimatedLiability.toLocaleString("ja-JP") + "円"}
+              </dd>
+            </dl>
             <button
               type="button"
               className="delete-button"
