@@ -17,7 +17,9 @@ public class InvestigationItem {
     private String status;
     private String judgment;
     private String riskLevel;
+    @Column(length = 10000)
     private String findings;
+    @Column(length = 10000)
     private String actionPlan;
     private Long estimatedLiability;
         public Long getId() {
